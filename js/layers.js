@@ -206,6 +206,7 @@ addLayer("e", {
             if (getBuyableAmount('e', 11).gte(100)) setBuyableAmount('e', 11, player.e.points.mul(hasUpgrade('e', 31) ? upgradeEffect('e', 31) : 1).max(1).log(10).add(100).div(2).sub(100).max(1))
             setBuyableAmount('e', 11, player.e.points.mul(hasUpgrade('e', 31) ? upgradeEffect('e', 31) : 1).max(1).log(10).max(1))
         }
+		player.e.points = player.e.points.max(0)
     },
     tabFormat: [
         "main-display",
@@ -362,6 +363,7 @@ addLayer("i", {
     ],
     update(diff) {
         if (hasMilestone("i", 4)) player.i.iteralPoints = player.i.iteralPoints.add(tmp.i.iteralPointGen.mul(diff))
+		player.i.points = player.i.points.max(0)
     },
     layerShown() {return hasUpgrade("e", 11) || player.i.unlocked},
 })
@@ -453,6 +455,10 @@ addLayer("b", {
     hotkeys: [
         {key: "b", description: "B: Reset for boosters", onPress(){if (canReset(this.layer)) doReset(this.layer)}},
     ],
+
+	update(diff) {
+		player.b.points = player.b.points.max(0)
+	},
 
     layerShown() {return player.i.unlocked || player.b.unlocked}
 })
@@ -656,6 +662,7 @@ addLayer('a', {
     update(diff) {
         player.a.augmentEnergy = player.a.augmentEnergy.mul(tmp.a.augmentEnergyGen.pow(diff))
         if (hasUpgrade('a', 23)) setBuyableAmount('a', 11, getBuyableAmount('a', 11).add(upgradeEffect('a', 23)))
+		player.a.points = player.a.points.max(0)
     },
 
     doReset(resettingLayer) {
@@ -767,8 +774,11 @@ addLayer("r", {
         ["display-text", () => {
         }]
     ],
+	
     update(diff) {
+		player.r.points = player.r.points.max(0)	
     },
+	
     layerShown() {return player.a.unlocked || player.r.unlocked},
 })
 addLayer("sb", {
@@ -852,6 +862,10 @@ addLayer("sb", {
     hotkeys: [
         {key: "B", description: "Shift+B: Reset for super boosters", onPress(){if (canReset(this.layer)) doReset(this.layer)}},
     ],
+
+	update(diff) {
+		player.sb.points = player.sb.points.max(0)
+	},
 
     layerShown() {return player.r.unlocked || player.sb.unlocked}
 })
@@ -1514,6 +1528,8 @@ addLayer("n", {
             setBuyableAmount('n', 33, buy9)
         }
         if (hasMilestone('f', 0)) setBuyableAmount('n', 33, Decimal.tetrate(10, tmp.f.effect))
+
+		player.n.points = player.n.points.max(0)
     },
 
     layerShown() {return player.sb.unlocked || player.n.unlocked}
